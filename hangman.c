@@ -101,6 +101,8 @@ int main() {
 
                 printf("\n\nAgain? (y/n): ");
                 scanf(" %c", &again);
+
+                again = tolower(again);
             }
         }
 

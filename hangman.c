@@ -2,6 +2,7 @@
 #include<stdlib.h>
 #include<time.h>
 #include<string.h>
+#include<ctype.h>
 #define FILEPATH "words.txt"
 
 void printArrayHead(char *array[], int n);
@@ -11,7 +12,7 @@ int main() {
     srand(time(NULL));
     FILE *words = fopen(FILEPATH, "r");
     char *wordsArray[500], again = 'y';
-    int wordIndex;
+    int wordIndex, score = 0;
 
     if (words == NULL) {
         printf("Error: Unable to open file");
@@ -43,11 +44,23 @@ int main() {
         while (filledLetters < strlen(word) && guesses > 0 && again == 'y') {
             printf("\n\nGuess?: ");
             scanf(" %c", &guess);
+            guess = tolower(guess);
+
+            if (!isalpha(guess)) {
+                printf("Invalid Input: Please enter a letter");
+                continue;
+            }
 
             for (int l = 0; l < 26; l++) {
                 if (guess == usedLetters[l]) {
-                    printf("\nLetter already used");
+                    printf("\nLetter already used\n\n");
                     letterUsed = 1;
+
+                    for (int k = 0; k < strlen(word); k++) {
+                        if (letters[k] == 1) printf("%c ", word[k]);
+                        else printf("_ ");
+                    }
+
                     break;
                 }
             }
@@ -78,9 +91,14 @@ int main() {
             }
 
             if (filledLetters < strlen(word) && guesses == 0) printf("\nYou Lose!\nWord: %s", word);
-            else if (filledLetters >= strlen(word)) printf("\nYou win!");
+            else if (filledLetters >= strlen(word)) {
+                score++;
+                printf("\nYou win!");
+            }
 
             if (filledLetters >= strlen(word) || guesses <= 0) {
+                printf("\nCurrent Score: %d/%d", score, i + 1);
+
                 printf("\n\nAgain? (y/n): ");
                 scanf(" %c", &again);
             }

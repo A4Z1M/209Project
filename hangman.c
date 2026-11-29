@@ -6,7 +6,6 @@
 #define FILEPATH "words.txt"
 
 void printArrayHead(char *array[], int n);
-int binarySearch(int array[], int left, int right, int target);
 
 int main() {
     srand(time(NULL));
@@ -25,7 +24,7 @@ int main() {
     }
 
     for (int i = 0; i < 500; i++) {
-        wordIndex = (int) rand() % (499 - 0 + 1) - 0;
+        wordIndex = (int) rand() % 500;
         char *word = wordsArray[wordIndex];
 
         printf("\n\nGame %d\n\n", i + 1);
@@ -121,16 +120,4 @@ int main() {
 void printArrayHead(char *array[], int n) {
     for (int i = 0; i < n; i++)
         printf("\n%s", array[i]);
-}
-
-int binarySearch(int array[], int left, int right, int target) {
-    int mid;
-    while (left <= right) {
-        mid = left + (right - left) / 2; // mid of the search window
-        if (array[mid] == target) return mid;
-        else if (array[mid] < target) left = mid + 1;
-        else right = mid - 1;
-    }
-
-    return -1;
 }

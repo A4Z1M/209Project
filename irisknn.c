@@ -44,7 +44,7 @@ int main() {
     scanf("%d", &k);
     while (k < 1 || k > 49) {
         printf("Error: Invalid entry");
-        printf("Enter K value (1-49): ");
+        printf("\nEnter K value (1-49): ");
         scanf("%d", &k);
     }
 

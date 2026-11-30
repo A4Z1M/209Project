@@ -1,8 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-struct band
-{
+struct band {
     char name[10];
     int digit;
     double multiplier;
@@ -10,9 +9,7 @@ struct band
     int tcr;
 };
 
-int main()
-{
-
+int main() {
     struct band colors[12] = {
         {"black", 0, 1, -1, 250},
         {"brown", 1, 10, 1, 100},
@@ -25,7 +22,8 @@ int main()
         {"grey", 8, 100000000, 0.05, 1},
         {"white", 9, 1000000000, -1, -1},
         {"gold", -1, 0.1, 5, -1},
-        {"silver", -1, 0.01, 10, -1}};
+        {"silver", -1, 0.01, 10, -1}
+    };
 
     char input[100], word[10];
     int bandIndex[6];
@@ -38,36 +36,25 @@ int main()
 
     printf("Input Color String: ");
 
-    if (fgets(input, sizeof(input), stdin) == NULL)
-    {
+    if (fgets(input, sizeof(input), stdin) == NULL) {
         printf("Input error!\n");
         return 1;
     }
 
     /* Separate individual color names */
 
-    for (i = 0;; i++)
-    {
-
-        if (input[i] != ' ' && input[i] != '\n' && input[i] != '\0')
-        {
-
-            if (j < 9)
-            {
+    for (i = 0;; i++) {
+        if (input[i] != ' ' && input[i] != '\n' && input[i] != '\0') {
+            if (j < 9) {
                 word[j] = input[i];
                 j++;
-            }
-            else
+            } else {
                 tooLong = 1;
-        }
-
-        else if (j > 0)
-        {
-
+            }
+        } else if (j > 0) {
             word[j] = '\0';
 
-            if (tooLong)
-            {
+            if (tooLong) {
                 printf("Invalid color name.\n");
                 return 1;
             }
@@ -76,23 +63,19 @@ int main()
 
             found = -1;
 
-            for (k = 0; k < 12; k++)
-            {
-                if (strcmp(word, colors[k].name) == 0)
-                {
+            for (k = 0; k < 12; k++) {
+                if (strcmp(word, colors[k].name) == 0) {
                     found = k;
                     break;
                 }
             }
 
-            if (found == -1)
-            {
+            if (found == -1) {
                 printf("Invalid color: %s\n", word);
                 return 1;
             }
 
-            if (count == 6)
-            {
+            if (count == 6) {
                 printf("Too many bands!\n");
                 return 1;
             }
@@ -104,44 +87,33 @@ int main()
             tooLong = 0;
         }
 
-        if (input[i] == '\0')
-            break;
+        if (input[i] == '\0') break;
     }
 
     /* Check number of bands */
 
-    if (count < 3 || count > 6){
+    if (count < 3 || count > 6) {
         printf("Invalid number of bands!\n");
         return 1;
     }
 
     /* Validate significant digits */
 
-    if (colors[bandIndex[0]].digit == -1 ||
-        colors[bandIndex[1]].digit == -1)
-    {
+    if (colors[bandIndex[0]].digit == -1 || colors[bandIndex[1]].digit == -1) {
         printf("Invalid significant digit color!\n");
         return 1;
     }
 
-    if ((count == 5 || count == 6) &&
-        colors[bandIndex[2]].digit == -1)
-    {
+    if ((count == 5 || count == 6) && colors[bandIndex[2]].digit == -1) {
         printf("Invalid significant digit color!\n");
         return 1;
     }
 
     /* Calculate resistance */
 
-    if (count == 3 || count == 4)
-    {
-        resistance = (colors[bandIndex[0]].digit * 10 +
-                      colors[bandIndex[1]].digit) *
-                     colors[bandIndex[2]].multiplier;
-    }
-
-    else
-    {
+    if (count == 3 || count == 4) {
+        resistance = (colors[bandIndex[0]].digit * 10 + colors[bandIndex[1]].digit) * colors[bandIndex[2]].multiplier;
+    } else {
         resistance = (colors[bandIndex[0]].digit * 100 +
                       colors[bandIndex[1]].digit * 10 +
                       colors[bandIndex[2]].digit) *
@@ -150,29 +122,21 @@ int main()
 
     /* Calculate tolerance */
 
-    if (count == 3)
-        tolerance = 20;
+    if (count == 3) tolerance = 20;
+    else if (count == 4) tolerance = colors[bandIndex[3]].tolerance;
+    else tolerance = colors[bandIndex[4]].tolerance;
 
-    else if (count == 4)
-        tolerance = colors[bandIndex[3]].tolerance;
-
-    else
-        tolerance = colors[bandIndex[4]].tolerance;
-
-    if (tolerance == -1)
-    {
+    if (tolerance == -1) {
         printf("Invalid tolerance band!\n");
         return 1;
     }
 
     /* Calculate temperature coefficient */
 
-    if (count == 6)
-    {
+    if (count == 6) {
         tcr = colors[bandIndex[5]].tcr;
 
-        if (tcr == -1)
-        {
+        if (tcr == -1) {
             printf("Invalid TCR band!\n");
             return 1;
         }
@@ -182,8 +146,7 @@ int main()
 
     printf("\nOutput: %g ohm with +/- %g%% tolerance", resistance, tolerance);
 
-    if (count == 6)
-        printf(" and %d ppm/K temperature coefficient", tcr);
+    if (count == 6) printf(" and %d ppm/K temperature coefficient", tcr);
 
     printf("\n");
 

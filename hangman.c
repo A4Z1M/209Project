@@ -6,13 +6,14 @@
 #define FILEPATH "words.txt"
 
 void printArrayHead(char *array[], int n);
+int binarySearch(int array[], int left, int right, int target);
 
 int main() {
     // declare variables
     srand(time(NULL));
     FILE *words = fopen(FILEPATH, "r");
     char *wordsArray[500], again = 'y';
-    int wordIndex, score = 0;
+    int wordIndex, score = 0, usedWords[500], gameNum = 0;
 
     // validate file opening
     if (words == NULL) {
@@ -27,13 +28,21 @@ int main() {
     }
 
     // main loop that iterates through all 500 words
-    for (int i = 0; i < 500; i++) {
-        // declare and initialize random word chooser
+    while (1) {
+        if (gameNum == 499) {
+            for (int i = 0; i < 500; i++)
+                usedWords[i] = -1;
+        }
+        // declare and initialize random word chooser and prevent repeat words
         wordIndex = (int) rand() % 500;
+        while (binarySearch(usedWords, 0, 499, wordIndex) != -1)
+            wordIndex = (int) rand() % 500;
+
         char *word = wordsArray[wordIndex];
+        usedWords[gameNum] = wordIndex;
 
         // begins the game and prints empty dashes
-        printf("\n\nGame %d\n\n", i + 1);
+        printf("\n\nGame %d\n\n", gameNum + 1);
         for (int j = 0; j < strlen(word); j++)
             printf("_ ");
 
@@ -116,7 +125,7 @@ int main() {
 
             // print score and prompt to play another round
             if (filledLetters >= strlen(word) || guesses <= 0) {
-                printf("\nCurrent Score: %d/%d", score, i + 1);
+                printf("\nCurrent Score: %d/%d", score, gameNum + 1);
 
                 printf("\n\nAgain? (y/n): ");
                 scanf(" %c", &again);
@@ -126,6 +135,8 @@ int main() {
         }
 
         if (again == 'n') break;
+
+        gameNum++;
     }
     
     fclose(words);
@@ -141,4 +152,16 @@ int main() {
 void printArrayHead(char *array[], int n) {
     for (int i = 0; i < n; i++)
         printf("\n%s", array[i]);
+}
+
+int binarySearch(int array[], int left, int right, int target) {
+    int mid;
+    while (left <= right) {
+        mid = left + (right - left) / 2; // mid of the search window
+        if (array[mid] == target) return mid;
+        else if (array[mid] < target) left = mid + 1;
+        else right = mid - 1;
+    }
+
+    return -1;
 }

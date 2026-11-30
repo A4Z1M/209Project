@@ -3,6 +3,7 @@
 #include<string.h>
 #define FILEPATH "iris.csv"
 
+// data structure to organize flower properties
 typedef struct Flower {
     float sepalLength, sepalWidth, petalLength, petalWidth, distance;
     char species[15];
